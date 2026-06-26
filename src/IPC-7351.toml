@@ -1,0 +1,516 @@
+[GULLWING_PARAMS_WIDE_PITCH_A]
+    toe_fillet=         55
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        45
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        5
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   50
+
+
+[GULLWING_PARAMS_WIDE_PITCH_B]
+    toe_fillet=         35
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        35
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        3
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   25
+
+
+[GULLWING_PARAMS_WIDE_PITCH_C]
+    toe_fillet=         35
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        35
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        3
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   10
+
+
+# this constant needs a an extra check of granularity for if the Smin is less than or equal to Amax then the heel fillets change
+
+[GULLWING_PARAMS_WIDE_PITCH]
+    density_a= "GULLWING_PARAMS_WIDE_PITCH_A"
+    density_b= "GULLWING_PARAMS_WIDE_PITCH_B"
+    density_c= "GULLWING_PARAMS_WIDE_PITCH_C"
+
+
+
+# Flat Ribbon L and Gull-Wing Leads (less than or equal to 0.625 mm pitch) (unit= 0.01 mm)
+# ie QFP SMT DIP etc.
+
+[GULLWING_PARAMS_NARROW_PITCH_A]
+    toe_fillet=         55
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        45
+    heel_round_off=     "OneDecimal"
+    side_fillet=        1
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   50
+
+
+[GULLWING_PARAMS_NARROW_PITCH_B]
+    toe_fillet=         35
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        35
+    heel_round_off=     "OneDecimal"
+    side_fillet=        -2
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   25
+
+
+[GULLWING_PARAMS_NARROW_PITCH_C]
+    toe_fillet=         35
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        35
+    heel_round_off=     "OneDecimal"
+    side_fillet=        -4
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   10
+
+
+# this constant needs a an extra check of granularity for if the Smin is less than or equal to Amax then the heel fillets change
+
+[GULLWING_PARAMS_NARROW_PITCH]
+    density_a= "GULLWING_PARAMS_WIDE_PITCH_A"
+    density_b= "GULLWING_PARAMS_WIDE_PITCH_B"
+    density_c= "GULLWING_PARAMS_WIDE_PITCH_C"
+
+
+
+# J leads (unit= 0.01 mm)
+# ie PLCC.
+
+[J_LEAD_A]
+    toe_fillet=         -10
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        55
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        5
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   50
+
+
+[J_LEAD_B]
+    toe_fillet=         -20
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        35
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        3
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   25
+
+
+[J_LEAD_C]
+    toe_fillet=         -30
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        15
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        1
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   10
+
+
+[J_LEAD]
+    density_a= "J_LEAD_A"
+    density_b= "J_LEAD_B"
+    density_c= "J_LEAD_C"
+
+
+
+# Cylindrical End Cap (unit= 0.01 mm)
+# ie MELF
+
+[MELF_A]
+    toe_fillet=         60
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        20
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        10
+    side_round_off=     "OneDecimal"
+    courtyard_excess=   50
+
+
+[MELF_B]
+    toe_fillet=         40
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        10
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        5
+    side_round_off=     "OneDecimal"
+    courtyard_excess=   25
+
+
+[MELF_C]
+    toe_fillet=         20
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        2
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        1
+    side_round_off=     "OneDecimal"
+    courtyard_excess=   10
+
+
+[MELF]
+    density_a= "MELF_A"
+    density_b= "MELF_B"
+    density_c= "MELF_C"
+
+
+
+# Bottom Only Terminations (unit= 0.01 mm)
+# ie BGA
+
+[BOTTOM_ONLY_A]
+    toe_fillet=         55
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        45
+    heel_round_off=     "OneDecimal"
+    side_fillet=        8
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   50
+
+
+[BOTTOM_ONLY_B]
+    toe_fillet=         35
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        35
+    heel_round_off=     "OneDecimal"
+    side_fillet=        3
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   25
+
+
+[BOTTOM_ONLY_C]
+    toe_fillet=         15
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        25
+    heel_round_off=     "OneDecimal"
+    side_fillet=        1
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   10
+
+
+[BOTTOM_ONLY]
+    density_a= "BOTTOM_ONLY_A"
+    density_b= "BOTTOM_ONLY_B"
+    density_c= "BOTTOM_ONLY_C"
+
+
+
+
+# Castillated (unit= 0.01 mm)
+# ie CLCC/LCCC
+
+[CASTILLATED_A]
+    toe_fillet=         65
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        45
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        5
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   50
+
+
+[CASTILLATED_B]
+    toe_fillet=         55
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        35
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        -5
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   25
+
+
+[CASTILLATED_C]
+    toe_fillet=         45
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        25
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        -15
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   10
+
+
+[CASTILLATED]
+    density_a= "CASTILLATED_A"
+    density_b= "CASTILLATED_B"
+    density_c= "CASTILLATED_C"
+
+
+
+# Rectangular or Square-End Components (Capacitors and Resistors) Equal to or Larger than 1608 (0603) (unit= 0.01 mm)
+
+[LARGE_CHIP_A]
+    toe_fillet=         55
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        -5
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        5
+    side_round_off=     "OneDecimal"
+    courtyard_excess=   50
+
+
+[LARGE_CHIP_B]
+    toe_fillet=         35
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        -5
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        0
+    side_round_off=     "OneDecimal"
+    courtyard_excess=   25
+
+
+[LARGE_CHIP_C]
+    toe_fillet=         15
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        -5
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        -5
+    side_round_off=     "OneDecimal"
+    courtyard_excess=   10
+
+
+[LARGE_CHIP]
+    density_a= "LARGE_CHIP_A"
+    density_b= "LARGE_CHIP_B"
+    density_c= "LARGE_CHIP_C"
+
+
+# Rectangular or Square-End Components (Capacitors and Resistors) Smaller than than 1608 (0603) (unit= 0.01 mm)
+
+[SMALL_CHIP_A]
+    toe_fillet=         25
+    toe_round_off=      "TwoDecimal"
+    heel_fillet=        -5
+    heel_round_off=     "TwoDecimal"
+    side_fillet=        5
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   20
+
+
+[SMALL_CHIP_B]
+    toe_fillet=         10
+    toe_round_off=      "TwoDecimal"
+    heel_fillet=        -5
+    heel_round_off=     "TwoDecimal"
+    side_fillet=        0
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   15
+
+
+[SMALL_CHIP_C]
+    toe_fillet=         0
+    toe_round_off=      "TwoDecimal"
+    heel_fillet=        -5
+    heel_round_off=     "TwoDecimal"
+    side_fillet=        0
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   10
+
+
+[SMALL_CHIP]
+    density_a= "SMALL_CHIP_A"
+    density_b= "SMALL_CHIP_B"
+    density_c= "SMALL_CHIP_C"
+
+
+
+# Butt Joint (unit= 0.01 mm)
+# The only thing i can find about this is a samtec article that hardly says anything lol https=//static.samtec.com/processing/smthb/leadconfig.html
+
+[BUTT_A]
+    toe_fillet=         100
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        100
+    heel_round_off=     "OneDecimal"
+    side_fillet=        30
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   150
+
+
+[BUTT_B]
+    toe_fillet=         80
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        80
+    heel_round_off=     "OneDecimal"
+    side_fillet=        20
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   80
+
+
+[BUTT_C]
+    toe_fillet=         60
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        60
+    heel_round_off=     "OneDecimal"
+    side_fillet=        10
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   20
+
+
+[BUTT]
+    density_a= "BUTT_A"
+    density_b= "BUTT_B"
+    density_c= "BUTT_C"
+
+
+# Flat Lug Leads (unit= 0.01 mm)
+# ie= "SODFL"?
+
+[FLAT_LUG_A]
+    toe_fillet=         55
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        45
+    heel_round_off=     "OneDecimal"
+    side_fillet=        5
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   50
+
+
+[FLAT_LUG_B]
+    toe_fillet=         35
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        35
+    heel_round_off=     "OneDecimal"
+    side_fillet=        1
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   25
+
+
+[FLAT_LUG_C]
+    toe_fillet=         15
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        25
+    heel_round_off=     "OneDecimal"
+    side_fillet=        -4
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   10
+
+
+[FLAT_LUG]
+    density_a= "FLAT_LUG_A"
+    density_b= "FLAT_LUG_B"
+    density_c= "FLAT_LUG_C"
+
+
+
+# Inward Flat Ribbon L and Gull-Wing Leads (Tantalum Capacitors) (unit= 0.01 mm)
+# ie= "SODFL"?
+
+[INWARD_GULLWING_A]
+    toe_fillet=         25
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        80
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        1
+    side_round_off=     "OneDecimal"
+    courtyard_excess=   50
+
+
+[INWARD_GULLWING_B]
+    toe_fillet=         15
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        50
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        -5
+    side_round_off=     "OneDecimal"
+    courtyard_excess=   25
+
+
+[INWARD_GULLWING_C]
+    toe_fillet=         7
+    toe_round_off=      "TwoDecimalEven"
+    heel_fillet=        20
+    heel_round_off=     "TwoDecimalEven"
+    side_fillet=        -10
+    side_round_off=     "OneDecimal"
+    courtyard_excess=   10
+
+
+[INWARD_GULLWING]
+    density_a= "INWARD_GULLWING_A"
+    density_b= "INWARD_GULLWING_B"
+    density_c= "INWARD_GULLWING_C"
+
+
+
+# Small Outline (SO) (unit= 0.01 mm)
+# ie= "SOIC"
+
+[SMALL_OUTLINE_A]
+    toe_fillet=         40
+    toe_round_off=      "TwoDecimal"
+    heel_fillet=        0
+    heel_round_off=     "TwoDecimal"
+    side_fillet=        -4
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   50
+
+
+[SMALL_OUTLINE_B]
+    toe_fillet=         30
+    toe_round_off=      "TwoDecimal"
+    heel_fillet=        0
+    heel_round_off=     "TwoDecimal"
+    side_fillet=        -4
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   25
+
+
+[SMALL_OUTLINE_C]
+    toe_fillet=         20
+    toe_round_off=      "TwoDecimal"
+    heel_fillet=        0
+    heel_round_off=     "TwoDecimal"
+    side_fillet=        -4
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   10
+
+
+# Per Standard note= "With" a thermal tab the heel can usually be increased to as much as 0.1 mm. 
+[SMALL_OUTLINE]
+    density_a= "SMALL_OUTLINE_A"
+    density_b= "SMALL_OUTLINE_B"
+    density_c= "SMALL_OUTLINE_C"
+
+# Flat No Lead (unit= 0.01 mm)
+# ie= "QFN"
+
+
+[FLAT_NO_LEAD_A]
+    toe_fillet=         40
+    toe_round_off=      "TwoDecimal"
+    heel_fillet=        0
+    heel_round_off=     "TwoDecimal"
+    side_fillet=        -4
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   50
+
+
+[FLAT_NO_LEAD_B]
+    toe_fillet=         30
+    toe_round_off=      "TwoDecimal"
+    heel_fillet=        0
+    heel_round_off=     "TwoDecimal"
+    side_fillet=        -4
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   25
+
+
+[FLAT_NO_LEAD_C]
+    toe_fillet=         20
+    toe_round_off=      "TwoDecimal"
+    heel_fillet=        0
+    heel_round_off=     "TwoDecimal"
+    side_fillet=        -4
+    side_round_off=     "TwoDecimal"
+    courtyard_excess=   10
+
+
+# Per Standard note= "With" a thermal tab the heel can usually be increased to as much as 0.1 mm. 
+[FLAT_NO_LEAD]
+    density_a= "FLAT_NO_LEAD_A"
+    density_b= "FLAT_NO_LEAD_B"
+    density_c= "FLAT_NO_LEAD_C"
