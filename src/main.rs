@@ -1,3 +1,8 @@
+mod ipcstd;
+// use ipcstd::*;
+
+mod gui;
+// use gui::*;
 fn main() {
-    println!("Hello, world!");
+    gui::launch_gui();
 }
