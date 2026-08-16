@@ -599,27 +599,59 @@ struct FootprintPrimitive{
     courtyard: f64
 }
 
-fn outer_dimension_z(outer_lead_dim: Dimension, toe_fillet: f64) -> f64{
+struct PartDimensions{
+    leg_width: Dimension,
+    leg_pitch: Dimension,
+    leg_length: Dimension,
+    chip_thickness: Dimension,
+    chip_x: Dimension,
+    chip_height_from_board: Dimension,
+    leg_outer_x: Dimension,
+    chip_y: Option<Dimension>,
+    leg_outer_y: Option<Dimension>,   
+}
+
+#[inline(always)]
+fn to_mm(hundreths: i8)->f64{
+    return (hundreths as f64)/100.0;
+}
+
+fn outer_dimension_z(outer_lead_dim: &Dimension, toe_fillet: f64) -> f64{
     let c = outer_lead_dim.get_tolerance();
     //.1mm is assumed fabrication tolerance .05mm is assumed assembly placement tolerance
     return outer_lead_dim.min+2.0*toe_fillet+(c*c + 0.1*0.1 + 0.05*0.05).sqrt()
 }
     
-fn inner_dimension_g(outer_lead_dim: Dimension, heel_fillet: f64, lead_foot_length_dim: Dimension) -> f64{
+fn inner_dimension_g(outer_lead_dim: &Dimension, heel_fillet: f64, lead_foot_length_dim: Dimension) -> f64{
     let c = ((outer_lead_dim.max-outer_lead_dim.min).powf(2.0)+2.0*(lead_foot_length_dim.max-lead_foot_length_dim.min).powf(2.0)).sqrt();
     let s_max =outer_lead_dim.min-2.0*lead_foot_length_dim.max+c; 
     //.1mm is assumed fabrication tolerance .05mm is assumed assembly placement tolerance
     return s_max-2.0*heel_fillet-(c*c + 0.1*0.1 + 0.05*00.5).sqrt()
 }
 
-fn width_dimension_x(lead_width_dim: Dimension, side_fillet: f64) -> f64{
+fn width_dimension_x(lead_width_dim: &Dimension, side_fillet: f64) -> f64{
     let c = lead_width_dim.get_tolerance();
     //.1mm is assumed fabrication tolerance .05mm is assumed assembly placement tolerance
     return lead_width_dim.min+2.0*side_fillet+(c*c + 0.1*0.1 + 0.05*0.05).sqrt()
 }
- 
- 
 
-fn get_pad_dimensions(table: FootprintParams, primitive_out: &mut FootprintPrimitive){
+// use math::round;
+
+fn apply_rounding(dim: f64, method: RoundOffFactor) -> f64{
+        match method {
+            RoundOffFactor::OneDecimal=> return (dim*10.0).round()/10.0,
+            RoundOffFactor::TwoDecimal=> return (dim*100.0).round()/100.0,
+            RoundOffFactor::TwoDecimalEven=> {
+                let mut rounded = (dim*100.0).round();
+                if !(rounded % 2.0 == 0.0){ rounded+=1.0;};
+                return rounded/100.0;
+            }
+        }
+    }
+
+fn get_pad_dimensions(table: FootprintParams, dims: PartDimensions, primitive_out: &mut FootprintPrimitive){
+    primitive_out.max_outer_z = apply_rounding(outer_dimension_z(&dims.leg_outer_x, to_mm(table.toe_fillet)), table.toe_round_off);
+    primitive_out.min_inner_g = apply_rounding(inner_dimension_g(&dims.leg_outer_x, to_mm(table.heel_fillet), dims.leg_length), table.heel_round_off);
+    primitive_out.max_pad_width_x = apply_rounding(outer_dimension_z(&dims.leg_width, to_mm(table.side_fillet)), table.side_round_off);
 
 }
