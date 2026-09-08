@@ -1,8 +1,60 @@
+use eframe::emath::Float;
+use strum::{
+    VariantArray,
+    FromRepr,
+    AsRefStr
+    };
+
 enum RoundOffFactor {
     OneDecimal,
     TwoDecimal,
     TwoDecimalEven
 }
+
+#[derive(Default, Debug, VariantArray, FromRepr, PartialEq, AsRefStr)]
+pub enum PackageType {
+    #[default]
+    ChipRes,
+    ChipCap,
+    ChipInd,
+    ChipFer,
+    QFN,
+    QFP,
+    BGA,
+    PLCC,
+}
+
+#[derive(Default)]
+pub struct Package{
+    pub package_type: PackageType,
+    pub dimensions: JEDECDims,
+    pub num_pins: i16,
+}
+
+#[derive(Default)]
+pub struct JEDECDims{
+    
+    //Major dimensions
+    pub d_pin_pin_length: f32,
+    pub capital_e_pin_pin_width: f32,
+    pub a_height: f32,
+    
+    //pin dimensions
+    pub l_pin_foot_length: f32,
+    pub e_pitch: f32,
+    pub b_pin_width: f32,
+
+    //Thermal Pad dimensions
+    pub has_e_pad: bool,
+    pub p_pad_leng: f32,
+    pub p1_pad_width: f32,
+
+    // Additional Dimensions
+    // d1_innder_width: f32,
+    // e1_inner_width: f32,
+    // l1_pin_length
+}
+
 struct FootprintParams{
     toe_fillet:         i8,
     toe_round_off:      RoundOffFactor,
@@ -573,30 +625,30 @@ const FLAT_NO_LEAD: FootprintParamsLUT = FootprintParamsLUT{
 };
 
 pub struct Dimension {
-    pub min: f64,
-    pub nom: f64,
-    pub max: f64
+    pub min: f32,
+    pub nom: f32,
+    pub max: f32
 }
 
 impl Dimension {
-    pub fn new_from_tolerance(nominal: f64, tolerance: f64) -> Self{
+    pub fn new_from_tolerance(nominal: f32, tolerance: f32) -> Self{
         return Dimension{min: nominal-tolerance, nom: nominal, max: nominal+tolerance }
     }
-    pub fn new_from_min_max(min: f64, max: f64) -> Self{
+    pub fn new_from_min_max(min: f32, max: f32) -> Self{
         return Dimension{min: min, nom: min+(max-min)/2.0, max: max }
     }
-    pub fn new(minimum: f64, nominal: f64,maximum: f64) -> Self{
+    pub fn new(minimum: f32, nominal: f32,maximum: f32) -> Self{
         return Dimension{min: minimum, nom: nominal, max: maximum }
     }
-    pub fn get_tolerance(&self) -> f64{
+    pub fn get_tolerance(&self) -> f32{
         return self.max-self.min;
     }
 }
 struct FootprintPrimitive{
-    max_outer_z: f64,
-    min_inner_g: f64,
-    max_pad_width_x:f64,
-    courtyard: f64
+    max_outer_z: f32,
+    min_inner_g: f32,
+    max_pad_width_x:f32,
+    courtyard: f32
 }
 
 struct PartDimensions{
@@ -612,24 +664,24 @@ struct PartDimensions{
 }
 
 #[inline(always)]
-fn to_mm(hundreths: i8)->f64{
-    return (hundreths as f64)/100.0;
+fn to_mm(hundreths: i8)->f32{
+    return (hundreths as f32)/100.0;
 }
 
-fn outer_dimension_z(outer_lead_dim: &Dimension, toe_fillet: f64) -> f64{
+fn outer_dimension_z(outer_lead_dim: &Dimension, toe_fillet: f32) -> f32{
     let c = outer_lead_dim.get_tolerance();
     //.1mm is assumed fabrication tolerance .05mm is assumed assembly placement tolerance
     return outer_lead_dim.min+2.0*toe_fillet+(c*c + 0.1*0.1 + 0.05*0.05).sqrt()
 }
     
-fn inner_dimension_g(outer_lead_dim: &Dimension, heel_fillet: f64, lead_foot_length_dim: Dimension) -> f64{
+fn inner_dimension_g(outer_lead_dim: &Dimension, heel_fillet: f32, lead_foot_length_dim: Dimension) -> f32{
     let c = ((outer_lead_dim.max-outer_lead_dim.min).powf(2.0)+2.0*(lead_foot_length_dim.max-lead_foot_length_dim.min).powf(2.0)).sqrt();
     let s_max =outer_lead_dim.min-2.0*lead_foot_length_dim.max+c; 
     //.1mm is assumed fabrication tolerance .05mm is assumed assembly placement tolerance
     return s_max-2.0*heel_fillet-(c*c + 0.1*0.1 + 0.05*00.5).sqrt()
 }
 
-fn width_dimension_x(lead_width_dim: &Dimension, side_fillet: f64) -> f64{
+fn width_dimension_x(lead_width_dim: &Dimension, side_fillet: f32) -> f32{
     let c = lead_width_dim.get_tolerance();
     //.1mm is assumed fabrication tolerance .05mm is assumed assembly placement tolerance
     return lead_width_dim.min+2.0*side_fillet+(c*c + 0.1*0.1 + 0.05*0.05).sqrt()
@@ -637,7 +689,7 @@ fn width_dimension_x(lead_width_dim: &Dimension, side_fillet: f64) -> f64{
 
 // use math::round;
 
-fn apply_rounding(dim: f64, method: RoundOffFactor) -> f64{
+fn apply_rounding(dim: f32, method: RoundOffFactor) -> f32{
         match method {
             RoundOffFactor::OneDecimal=> return (dim*10.0).round()/10.0,
             RoundOffFactor::TwoDecimal=> return (dim*100.0).round()/100.0,

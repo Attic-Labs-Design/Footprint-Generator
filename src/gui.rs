@@ -1,5 +1,11 @@
-use eframe::egui::{self};
+use eframe::{egui::{self, WidgetType::DragValue}, wgpu::wgc::{command::PassErrorScope::SetStencilReference, resource::TextureViewNotRenderableReason::Dimension}};
 use std::path::*;
+use strum::VariantArray;
+
+use crate::ipcstd::{
+    self, PackageType,
+
+    };
 
 pub fn launch_gui(){
     let native_options = eframe::NativeOptions::default();
@@ -9,10 +15,14 @@ pub fn launch_gui(){
 
 #[derive(Default)]
 struct MyEguiApp {
-    pub step_path: Option<PathBuf>,
-    pub step_path_string: String,
+    step_path: Option<PathBuf>,
+    step_path_string: String,
     pub footprint_path: Option<PathBuf>,
     pub footprint_path_string: String,
+    pub package: ipcstd::Package,
+    package_type_buf: usize,
+    epad: bool,
+
 }
 
 impl MyEguiApp {
@@ -22,6 +32,7 @@ impl MyEguiApp {
             step_path_string:       "".to_owned(),
             footprint_path:         None,
             footprint_path_string:  "".to_owned(),
+            ..Default::default()
         }
     }
         // Customize egui here with cc.egui_ctx.set_fonts and cc.egui_ctx.set_global_style.
@@ -75,25 +86,141 @@ fn build_file_output_panel(ui: &mut egui::Ui, step_output_dir: &mut Option<PathB
         };
         
     });
+
     
 }
 
 
+fn build_cad_view_panel(ui: &mut egui::Ui){
+
+    ui.heading("right");
+    egui::Panel::top("footprint").show(ui, |ui|{
+        ui.heading("Footprint");
+    });
+    egui::Panel::top("step-model").show(ui, |ui|{
+        ui.heading("Step Model");
+    });
+    egui::Panel::bottom("Save").show(ui, |ui|{
+        if ui.add(egui::Button::new("SAVE")).clicked(){
+        //TODO: save the footprint and step file
+    }
+});
+
+}
+
 impl eframe::App for MyEguiApp {
    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
 
-        egui::Panel::right("cad_view").show(ui, |ui|{
-            ui.heading("right");
-            egui::Panel::top("footprint").show(ui, |ui|{
-                ui.heading("Footprint");
-            });
-            egui::Panel::top("step-model").show(ui, |ui|{
-                ui.heading("Step Model");
-            })
-        });
+        egui::Panel::right("cad_view").show(ui, |ui| build_cad_view_panel(ui));
+        
         egui::Panel::bottom("outputs").show(ui, |ui| build_file_output_panel(ui, &mut self.step_path, &mut self.step_path_string, &mut self.footprint_path, &mut self.footprint_path_string));
+        
+
+
+        /**********************
+        Dimension Input pannel
+        **********************/
+
         egui::CentralPanel::default().show(ui, |ui|{
             ui.heading("left");
-       });
+
+
+            egui::ComboBox::from_label("Package").show_index(ui, &mut self.package_type_buf, PackageType::VARIANTS.len(),|i| format!("{:?}", PackageType::VARIANTS[i]));
+
+            //need to make sure this returns correctly
+            self.package.package_type = PackageType::from_repr(self.package_type_buf).unwrap_or_else(||{
+                self.package_type_buf = 0;
+                PackageType::ResC
+            });
+
+            ui.group(|ui|{
+                ui.add(egui::Label::new("Major Package Dimensions"));
+                ui.horizontal( |ui|{
+                    ui.add(egui::DragValue::new(&mut self.package.dimensions.d_pin_pin_length)
+                        .suffix(" mm")
+                        .min_decimals(2)
+                        );
+                    ui.add(egui::Label::new("Pin-Pin Width (D)"));
+                    ui.add(egui::DragValue::new(&mut self.package.dimensions.capital_e_pin_pin_width)
+                        .suffix(" mm")
+                        .min_decimals(2)
+                        );
+                    ui.add(egui::Label::new("Pin-Pin Length (E)"));
+                });
+                ui.horizontal( |ui|{
+                    ui.add(egui::DragValue::new(&mut self.package.dimensions.a_height)
+                        .suffix(" mm")
+                        .min_decimals(2)
+                        );
+                    ui.add(egui::Label::new("Package Height (A)"));
+                });
+            });
+
+            ui.group(|ui|{
+                ui.add(egui::Label::new("Pin Dimensions"));
+                ui.horizontal( |ui|{
+                    if self.package.package_type.as_ref(){
+                        ui.disable();
+                    }
+                    ui.add(egui::DragValue::new(&mut self.package.dimensions.l_pin_foot_length)
+                        .suffix(" mm")
+                        .min_decimals(2)
+                        );
+                    ui.add(egui::Label::new("# of Pins"));
+                    
+                    ui.add(egui::DragValue::new(&mut self.package.dimensions.b_pin_width)
+                        .suffix(" mm")
+                        .min_decimals(2)
+                        );
+                    ui.add(egui::Label::new("Pin Width (b)"));
+                    ui.add(egui::DragValue::new(&mut self.package.dimensions.e_pitch)
+                        .suffix(" mm")
+                        .min_decimals(2)
+                        );
+                    ui.add(egui::Label::new("Pin Pitch (e)"));
+                });
+
+                if (self.package.package_type != PackageType::ResC){
+                    ui.disable();
+                }
+                ui.horizontal( |ui|{
+                    ui.add(egui::DragValue::new(&mut self.package.dimensions.l_pin_foot_length)
+                        .suffix(" mm")
+                        .min_decimals(2)
+                        );
+
+                    ui.add(egui::Label::new("Pin Heel-Toe Length (L)"));
+                });
+            });
+
+
+            ui.group(|ui|{
+                ui.add(egui::Label::new("Thermal Pad Dimensions"));
+
+                ui.add(egui::Checkbox::new(&mut self.package.dimensions.has_e_pad, "Has E-pad"));
+                
+                ui.scope(|ui|{
+
+                    if !self.package.dimensions.has_e_pad{
+                        ui.disable();
+                    }
+
+                    ui.horizontal( |ui|{
+                        ui.add(egui::DragValue::new(&mut self.package.dimensions.p_pad_leng)
+                            .suffix(" mm")
+                            .min_decimals(2)
+                            );
+                        ui.add(egui::Label::new("Pad Length (p)"));
+                        ui.add(egui::DragValue::new(&mut self.package.dimensions.p1_pad_width)
+                            .suffix(" mm")
+                            .min_decimals(2)
+                            );
+                        ui.add(egui::Label::new("Pad Width (p1)"));
+                    });
+                });
+            });
+
+        });
+       
    }
 }
